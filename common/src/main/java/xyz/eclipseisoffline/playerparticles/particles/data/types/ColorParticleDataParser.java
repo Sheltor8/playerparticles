@@ -13,7 +13,7 @@ import java.util.concurrent.CompletableFuture;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 import xyz.eclipseisoffline.playerparticles.particles.data.ParticleDataParser;
@@ -26,7 +26,7 @@ public class ColorParticleDataParser implements ParticleDataParser<List<ColorDat
     @Override
     public CompletableFuture<Suggestions> getSuggestions(CommandContext<CommandSourceStack> context,
             SuggestionsBuilder builder) {
-        return SharedSuggestionProvider.suggest(Collections.singleton("#"), builder);
+        return SuggestionContext.suggest(Collections.singleton("#"), builder);
     }
 
     @Override

@@ -23,7 +23,7 @@ public class ItemParticleDataParser implements ParticleDataParser<ItemStackTempl
     public CompletableFuture<Suggestions> getSuggestions(CommandContext<CommandSourceStack> context,
                                                          SuggestionsBuilder builder) {
         ItemParser itemParser = new ItemParser(context.getSource().getServer().registryAccess());
-        return itemParser.fillSuggestions(builder);
+        return itemParser.fillSuggestions(context, builder);
     }
 
     @Override

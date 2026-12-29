@@ -10,7 +10,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.Component;
 
 public class FlagParticleDataParser extends ColorParticleDataParser {
@@ -18,7 +18,7 @@ public class FlagParticleDataParser extends ColorParticleDataParser {
     @Override
     public CompletableFuture<Suggestions> getSuggestions(CommandContext<CommandSourceStack> context,
             SuggestionsBuilder builder) {
-        return SharedSuggestionProvider.suggest(
+        return SuggestionContext.suggest(
                 Arrays.stream(Flag.values())
                         .map(flag -> flag.toString().toLowerCase())
                         .toList(), builder);

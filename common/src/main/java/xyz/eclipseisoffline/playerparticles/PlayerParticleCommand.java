@@ -14,8 +14,8 @@ import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.TimeArgument;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.PermissionLevel;
@@ -194,7 +194,7 @@ public class PlayerParticleCommand {
         @Override
         public CompletableFuture<Suggestions> getSuggestions(
                 CommandContext<CommandSourceStack> context, SuggestionsBuilder builder) {
-            return SharedSuggestionProvider.suggest(ParticleRegistry.getInstance()
+            return SuggestionContext.suggest(ParticleRegistry.getInstance()
                     .getRegisteredParticles(slot), builder);
         }
     }

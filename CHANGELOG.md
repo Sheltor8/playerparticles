@@ -1,1 +1,2 @@
 - Update to 26.4.
+- Added `freezing`, `red_poplar`, `orange_poplar`, and `yellow_poplar`.

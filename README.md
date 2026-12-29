@@ -135,6 +135,10 @@ These particles are available at the moment:
 | `noxious_gas`       | Displays noxious gas (yellow clouds)                                                                                             | ❌️           | ✔️            | ✔️           |
 | `geyser_poof`       | Displays geyser poofs (white clouds)                                                                                             | ❌️           | ✔️            | ✔️           |
 | `geyser_plume`      | Displays geysers                                                                                                                 | ✔️           | ❌️            | ❌️           |
+| `red_poplar`        | Displays red poplar leaves                                                                                                       | ❌️           | ❌️            | ✔️           |
+| `orange_poplar`     | Displays orange poplar leaves                                                                                                    | ❌️           | ❌️            | ✔️           |
+| `yellow_poplar`     | Displays yellow poplar leaves                                                                                                    | ❌️           | ❌️            | ✔️           |
+| `freezing`          | Displays freezing particles                                                                                                      | ❌️           | ✔️            | ✔️           |
 | `pale_oak_leaves`   | Displays pale oak leaves                                                                                                         | ❌️           | ✔️            | ✔️           |
 | `sonic_boom`        | Displays sonic boom particles                                                                                                    | ❌️           | ✔️            | ❌️           |
 | `color`             | Displays coloured dust particles around you. You can specify an ordered list of (hex) colours to display in the particle data.   | ✔️           | ✔️            | ✔️           |

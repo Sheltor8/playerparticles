@@ -12,12 +12,12 @@ import java.util.concurrent.CompletableFuture;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
 
 public class FlagParticleDataParser extends ColorParticleDataParser {
 
     @Override
-    public CompletableFuture<Suggestions> getSuggestions(CommandContext<CommandSourceStack> context,
-            SuggestionsBuilder builder) {
+    public CompletableFuture<Suggestions> generate(MinecraftServer server, CommandContext<? extends SuggestionContext> context, SuggestionsBuilder builder) {
         return SuggestionContext.suggest(
                 Arrays.stream(Flag.values())
                         .map(flag -> flag.toString().toLowerCase())

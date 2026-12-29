@@ -15,6 +15,7 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.ARGB;
 import xyz.eclipseisoffline.playerparticles.particles.data.ParticleDataParser;
 import xyz.eclipseisoffline.playerparticles.particles.data.types.ColorParticleDataParser.ColorData;
@@ -24,8 +25,7 @@ public class ColorParticleDataParser implements ParticleDataParser<List<ColorDat
     public static final MapCodec<List<ColorData>> CODEC = ColorData.CODEC.listOf().fieldOf("colors");
 
     @Override
-    public CompletableFuture<Suggestions> getSuggestions(CommandContext<CommandSourceStack> context,
-            SuggestionsBuilder builder) {
+    public CompletableFuture<Suggestions> generate(MinecraftServer server, CommandContext<? extends SuggestionContext> context, SuggestionsBuilder builder) {
         return SuggestionContext.suggest(Collections.singleton("#"), builder);
     }
 
